@@ -136,3 +136,31 @@ angular.module('myApp', [])
 ```
 
 ---
+
+## Phase 5: Execution
+
+### 5.1 Starting the Server (`server.js`)
+
+Configure the main entry point to connect the database and start the web server on Port 3300.
+
+```javascript
+const express = require('express');
+const app = express();
+const mongoose = require('mongoose');
+const PORT = process.env.PORT || 3300;
+
+mongoose.connect('mongodb://localhost:27017/test', {
+  useNewUrlParser: true, useUnifiedTopology: true
+}).then(() => console.log('MongoDB connected'));
+
+app.use(express.static(__dirname + '/public'));
+app.use(require('body-parser').json());
+require('./apps/routes')(app);
+
+app.listen(PORT, () => console.log(`Server up: http://localhost:${PORT}`));
+
+```
+
+> **Final Verification:** Access the application at `http://<Public-IP>:3300`.
+
+---
