@@ -57,3 +57,51 @@ mkdir Books && cd Books
 npm init
 
 ```
+
+### 3.2 Defining the Schema (`models/book.js`)
+
+Create a schema to model the book records in the database.
+
+```javascript
+const mongoose = require('mongoose');
+const bookSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  isbn: { type: String, required: true, unique: true, index: true },
+  author: { type: String, required: true },
+  pages: { type: Number, required: true, min: 1 }
+}, { timestamps: true });
+
+module.exports = mongoose.model('Book', bookSchema);
+
+```
+
+### 3.3 Implementing the API Endpoints (`apps/routes.js`)
+
+Define the CRUD routes for fetching, adding, and deleting book records.
+
+```javascript
+const Book = require('./models/book');
+
+module.exports = function(app) {
+  app.get('/book', async (req, res) => {
+    try {
+      const books = await Book.find();
+      res.json(books);
+    } catch (err) { res.status(500).json({ message: 'Error fetching books' }); }
+  });
+
+  app.post('/book', async (req, res) => {
+    const book = new Book({
+      name: req.body.name,
+      isbn: req.body.isbn,
+      author: req.body.author,
+      pages: req.body.pages
+    });
+    const savedBook = await book.save();
+    res.status(201).json({ message: 'Successfully added book', book: savedBook });
+  });
+};
+
+```
+
+---
