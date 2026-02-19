@@ -24,3 +24,22 @@ sudo apt install -y nodejs
 > **Expected Output:** Running `node -v` should display the installed version (v18.x).
 
 ---
+
+## Phase 2: Database Setup (MongoDB)
+
+### 2.1 MongoDB Installation
+
+Unlike the MERN project which used a managed Atlas cloud, this implementation installs **MongoDB 7.0** directly on the EC2 instance.
+
+```bash
+sudo apt-get install -y gnupg curl
+curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+sudo apt-get install -y mongodb-org
+sudo service mongodb start
+
+```
+
+> **Expected Output:** Running `sudo systemctl status mongodb` should show the service as "active (running)".
+
+---
