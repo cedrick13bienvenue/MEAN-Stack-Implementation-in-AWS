@@ -105,3 +105,34 @@ module.exports = function(app) {
 ```
 
 ---
+
+## Phase 4: Frontend Development (AngularJS)
+
+### 4.1 Accessing the Routes with AngularJS
+
+Angular provides the dynamic view. Create a `public` folder and define the controller logic in `script.js` to perform actions on the book register.
+
+```javascript
+angular.module('myApp', [])
+.controller('myCtrl', function($scope, $http) {
+  function fetchBooks() {
+    $http.get('/book').then(response => {
+      $scope.books = response.data;
+    });
+  }
+  fetchBooks();
+
+  $scope.add_book = function() {
+    const newBook = {
+      name: $scope.Name,
+      isbn: $scope.Isbn,
+      author: $scope.Author,
+      pages: $scope.Pages
+    };
+    $http.post('/book', newBook).then(() => fetchBooks());
+  };
+});
+
+```
+
+---
