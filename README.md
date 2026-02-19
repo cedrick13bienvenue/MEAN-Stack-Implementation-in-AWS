@@ -43,3 +43,17 @@ sudo service mongodb start
 > **Expected Output:** Running `sudo systemctl status mongodb` should show the service as "active (running)".
 
 ---
+
+## Phase 3: Application Logic (Express & Mongoose)
+
+### 3.1 Initializing the Project
+
+Create the project directory, initialize the Node package manager, and install the necessary middleware.
+
+```bash
+sudo apt install -y npm
+sudo npm install body-parser
+mkdir Books && cd Books
+npm init
+
+```
