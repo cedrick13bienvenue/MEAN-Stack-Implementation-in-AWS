@@ -143,30 +143,22 @@ The interface for managing the book register.
 
 ---
 
-## Phase 5: Execution
+## Phase 4: Server Execution
 
-### 5.1 Starting the Server (`server.js`)
-
-Configure the main entry point to connect the database and start the web server on Port 3300.
+### 4.1 Entry Point (`server.js`)
 
 ```javascript
 const express = require('express');
-const app = express();
 const mongoose = require('mongoose');
-const PORT = process.env.PORT || 3300;
+const path = require('path');
+const app = express();
+const PORT = 3300;
 
-mongoose.connect('mongodb://localhost:27017/test', {
-  useNewUrlParser: true, useUnifiedTopology: true
-}).then(() => console.log('MongoDB connected'));
-
-app.use(express.static(__dirname + '/public'));
-app.use(require('body-parser').json());
+mongoose.connect('mongodb://localhost:27017/test');
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.json());
 require('./apps/routes')(app);
 
 app.listen(PORT, () => console.log(`Server up: http://localhost:${PORT}`));
 
 ```
-
-> **Final Verification:** Access the application at `http://<Public-IP>:3300`.
-
----
