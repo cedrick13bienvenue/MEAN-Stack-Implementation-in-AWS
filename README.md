@@ -47,21 +47,22 @@ sudo apt install -y nodejs
 > **Expected Output**: `node -v` displays v18.x or higher.
 > ![Installation](screenshoots/2.png)
 
----
+### 1.2 Install MongoDB 7.0
 
-## Phase 3: Application Logic (Express & Mongoose)
-
-### 3.1 Initializing the Project
-
-Create the project directory, initialize the Node package manager, and install the necessary middleware.
+Install the database locally on the EC2 instance.
 
 ```bash
-sudo apt install -y npm
-sudo npm install body-parser
-mkdir Books && cd Books
-npm init
+sudo apt-get install -y gnupg curl
+curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+sudo apt-get update
+sudo apt-get install -y mongodb-org
+sudo systemctl start mongod
 
 ```
+
+> **Expected Output**: `sudo systemctl status mongod` shows "active (running)".
+> ![mongodb](screenshoots/3.png)
 
 ### 3.2 Defining the Schema (`models/book.js`)
 
