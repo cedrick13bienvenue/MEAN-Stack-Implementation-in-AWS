@@ -2,26 +2,32 @@
 
 ## Project Overview
 
-This project involves the deployment of a **MEAN Stack** (MongoDB, Express, Angular, Node.js) web application on an AWS EC2 instance. The architecture consists of an Angular frontend communicating with a Node.js/Express backend, which performs CRUD operations on a MongoDB database stored locally on the server.
+This project involves deploying a **MEAN Stack** (MongoDB, Express, Angular, Node.js) web application on an AWS EC2 instance. The system manages a book register, allowing users to perform CRUD operations through an Angular frontend and a Node.js/Express backend.
 
 ---
 
-## Phase 1: Backend Configuration (Node.js)
+## Phase 0: Provisioning the AWS EC2 Instance
 
-### 1.1 Node.js Installation
+Before installing software, you must provision the virtual hardware.
 
-Update the Ubuntu package manager and install Node.js using the Nodesource PPA to ensure compatibility with modern Express routes.
+### 0.1 Launching the Instance
 
-```bash
-sudo apt update
-sudo apt upgrade
-sudo apt -y install curl dirmngr apt-transport-https lsb-release ca-certificates
-curl -sL https://deb.nodesource.com/setup_18.x | sudo -E bash -
-sudo apt install -y nodejs
+1. **AMI**: Choose **Ubuntu Server 24.04 LTS**.
+2. **Instance Type**: Select `t2.micro` (Free Tier eligible).
+3. **Key Pair**: Create or select a `.pem` file to allow SSH access.
 
-```
+### 0.2 Network Configuration (Security Groups)
 
-> **Expected Output:** Running `node -v` should display the installed version (v18.x).
+Modify the **Inbound Rules** of your Security Group to allow traffic on the following ports:
+
+| Protocol | Port Range | Source | Purpose |
+| --- | --- | --- | --- |
+| **SSH** | 22 | `0.0.0.0/0` | Remote Terminal Access |
+| **Custom TCP** | 3300 | `0.0.0.0/0` | MEAN Web Application |
+
+> **Expected Output**: The EC2 dashboard should show your instance as "Running".
+> ![Instance provisioning](screenshoots/1.png)
+---
 
 ---
 
