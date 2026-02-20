@@ -162,3 +162,13 @@ require('./apps/routes')(app);
 app.listen(PORT, () => console.log(`Server up: http://localhost:${PORT}`));
 
 ```
+
+### 4.2 Final Launch
+
+```bash
+node server.js
+
+```
+
+> **Final Verification**: Access the app at `http://<Public-IP>:3300`.
+> ![launch](screenshoots/4.png)
