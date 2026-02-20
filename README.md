@@ -27,26 +27,25 @@ Modify the **Inbound Rules** of your Security Group to allow traffic on the foll
 
 > **Expected Output**: The EC2 dashboard should show your instance as "Running".
 > ![Instance provisioning](screenshoots/1.png)
----
 
 ---
 
-## Phase 2: Database Setup (MongoDB)
+## Phase 1: Environment & Database Setup
 
-### 2.1 MongoDB Installation
+### 1.1 Install Node.js
 
-Unlike the MERN project which used a managed Atlas cloud, this implementation installs **MongoDB 7.0** directly on the EC2 instance.
+Node.js executes the backend JavaScript code.
 
 ```bash
-sudo apt-get install -y gnupg curl
-curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
-echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
-sudo apt-get install -y mongodb-org
-sudo service mongodb start
+sudo apt update && sudo apt upgrade -y
+sudo apt -y install curl dirmngr apt-transport-https lsb-release ca-certificates
+curl -sL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
 
 ```
 
-> **Expected Output:** Running `sudo systemctl status mongodb` should show the service as "active (running)".
+> **Expected Output**: `node -v` displays v18.x or higher.
+> ![Installation](screenshoots/2.png)
 
 ---
 
