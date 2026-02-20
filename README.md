@@ -64,9 +64,21 @@ sudo systemctl start mongod
 > **Expected Output**: `sudo systemctl status mongod` shows "active (running)".
 > ![mongodb](screenshoots/3.png)
 
-### 3.2 Defining the Schema (`models/book.js`)
+---
 
-Create a schema to model the book records in the database.
+## Phase 2: Backend Structure
+
+### 2.1 Initialize Project
+
+```bash
+mkdir Books && cd Books
+npm init -y
+npm install express mongoose body-parser
+mkdir -p apps/models
+
+```
+
+### 2.2 Data Model (`apps/models/book.js`)
 
 ```javascript
 const mongoose = require('mongoose');
@@ -76,35 +88,27 @@ const bookSchema = new mongoose.Schema({
   author: { type: String, required: true },
   pages: { type: Number, required: true, min: 1 }
 }, { timestamps: true });
-
 module.exports = mongoose.model('Book', bookSchema);
 
 ```
 
-### 3.3 Implementing the API Endpoints (`apps/routes.js`)
-
-Define the CRUD routes for fetching, adding, and deleting book records.
+### 2.3 API Routes (`apps/routes.js`)
 
 ```javascript
 const Book = require('./models/book');
-
 module.exports = function(app) {
   app.get('/book', async (req, res) => {
-    try {
-      const books = await Book.find();
-      res.json(books);
-    } catch (err) { res.status(500).json({ message: 'Error fetching books' }); }
+    const books = await Book.find();
+    res.json(books);
   });
-
   app.post('/book', async (req, res) => {
-    const book = new Book({
-      name: req.body.name,
-      isbn: req.body.isbn,
-      author: req.body.author,
-      pages: req.body.pages
-    });
-    const savedBook = await book.save();
-    res.status(201).json({ message: 'Successfully added book', book: savedBook });
+    const book = new Book(req.body);
+    await book.save();
+    res.status(201).json({ message: 'Successfully added book', book });
+  });
+  app.delete('/book/:isbn', async (req, res) => {
+    await Book.findOneAndDelete({ isbn: req.params.isbn });
+    res.json({ message: "Book deleted" });
   });
 };
 
